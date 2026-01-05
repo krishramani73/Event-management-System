@@ -1,0 +1,28 @@
+﻿@page
+@model EventManagement.Pages.EventsModel
+@{
+    ViewData["Title"] = "Events";
+    Layout = "_UserLayout";
+}
+
+<div class="container section">
+    <h1 class="section-title">All Events</h1>
+
+    <div class="event-grid">
+        @foreach (var e in Model.Events)
+        {
+            <div class="event-card">
+                <img src="/images/wall.jpg" alt="Event Image" class="event-card-img" />
+                <div class="event-card-content">
+                    <h3 class="event-card-title">@e.EventName</h3>
+                    <div class="event-card-details">
+                        <span><i class="fas fa-user-tie"></i> Host: @e.EventMainHost</span>
+                        <span><i class="fas fa-calendar-alt"></i> Date: @e.EventDate.ToString("dd MMM yyyy")</span>
+                        <span><i class="fas fa-clock"></i> Time: @e.EventTime.ToString(@"hh\:mm")</span>
+                    </div>
+                    <a asp-page="/EventPage" asp-route-id="@e.EId" class="btn btn-primary">View More</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,134 @@
+﻿@page
+@model EventManagement.Pages.HomePageModel
+@* @model HomePageModel *@
+@{
+    ViewData["Title"] = "Home";
+    Layout = "_UserLayout";
+}
+
+<!-- ======================
+     Hero Slider
+======================= -->
+<section class="hero-slider" id="hero-slider">
+    <div class="hero-slide active" style="background-image: url('/images/wal4.png');">
+        <div class="hero-content">
+            <h1>Experience The Vibe</h1>
+            <p>Join us for an unforgettable night of music and magic with top artists from around the globe.</p>
+            <a href="#" class="btn btn-primary">Explore Events</a>
+        </div>
+    </div>
+    <div class="hero-slide" style="background-image: url('/images/wal.png');">
+        <div class="hero-content">
+            <h1>Innovate The Future</h1>
+            <p>The biggest tech conference of the year is here. Network with industry leaders and pioneers.</p>
+            <a href="#" class="btn btn-primary">Register Now</a>
+        </div>
+    </div>
+    <div class="hero-slide" style="background-image: url('/images/wal3.png');">
+        <div class="hero-content">
+            <h1>Creativity Unleashed</h1>
+            <p>Discover stunning masterpieces from emerging and renowned artists in our curated exhibition.</p>
+            <a href="#" class="btn btn-primary">Visit The Gallery</a>
+        </div>
+    </div>
+</section>
+
+<!-- ======================
+     Upcoming Events
+======================= -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Upcoming Events</h2>
+        <div class="events-scroller">
+            @foreach (var ev in Model.Events)
+            {
+                <div class="event-card">
+                    <img src="/images/wall.jpg" alt="Event Image" class="event-card-img" />
+                    <div class="event-card-content">
+                        <h3 class="event-card-title">@ev.EventName</h3>
+                        <div class="event-card-details">
+                            <span><i class="fas fa-user-tie"></i> Host: @ev.EventMainHost</span>
+                            <span><i class="fas fa-calendar-alt"></i> Date: @ev.EventDate.ToString("dd MMM, yyyy")</span>
+                            <span><i class="fas fa-clock"></i> Time: @ev.EventTime</span>
+                        </div>
+                        <a asp-page="/EventPage" asp-route-id="@ev.EId" class="btn btn-primary">View More</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- ======================
+     About Snippet
+======================= -->
+<section class="section" style="background-color: var(--bg-secondary);">
+    <div class="container text-center" style="max-width: 800px;">
+        <h2 class="section-title">Why Alpha Events?</h2>
+        <p>At Alpha, we don't just organize events; we craft experiences. With years of expertise, a passion for perfection, and a network of the best vendors, we turn your vision into a reality that exceeds expectations. From corporate conferences to grand concerts, we handle every detail with precision and flair.</p>
+        <a asp-page="/About" class="btn btn-secondary">Learn More About Us</a>
+    </div>
+</section>
+
+
+<!-- ======================
+     Feedback Form
+======================= -->
+<section class="section">
+    <div class="container" style="max-width: 700px;">
+        <h2 class="section-title">Share Your Feedback</h2>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">@TempData["Error"]</div>
+        }
+
+        <form method="post">
+            <div class="form-group">
+                <label class="form-label">How would you rate your experience?</label>
+                <div class="star-rating">
+                    <input type="radio" id="rate-5" asp-for="Feedback.Rate" value="5" /> <label for="rate-5">&#9733;</label>
+                    <input type="radio" id="rate-4" asp-for="Feedback.Rate" value="4" /> <label for="rate-4">&#9733;</label>
+                    <input type="radio" id="rate-3" asp-for="Feedback.Rate" value="3" /> <label for="rate-3">&#9733;</label>
+                    <input type="radio" id="rate-2" asp-for="Feedback.Rate" value="2" /> <label for="rate-2">&#9733;</label>
+                    <input type="radio" id="rate-1" asp-for="Feedback.Rate" value="1" /> <label for="rate-1">&#9733;</label>
+                </div>
+                <span asp-validation-for="Feedback.Rate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="Msg" class="form-label">Your Message</label>
+                <textarea asp-for="Feedback.Msg" class="form-control" placeholder="Tell us more about your experience..."></textarea>
+                <span asp-validation-for="Feedback.Msg" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit Feedback</button>
+        </form>
+    </div>
+</section>
+
+
+
+@section Scripts {
+    <script>
+        // Simple Hero Slider Logic
+        document.addEventListener('DOMContentLoaded', function () {
+            const slides = document.querySelectorAll('#hero-slider .hero-slide');
+            let currentSlide = 0;
+            const slideInterval = 5000; // 5 seconds
+
+            function nextSlide() {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }
+
+            setInterval(nextSlide, slideInterval);
+        });
+    </script>
+}
+

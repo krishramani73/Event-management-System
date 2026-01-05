@@ -1,0 +1,97 @@
+﻿@page
+@model EventManagement.Pages.AdminDashboardModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="welcome-message">
+    <h3>Welcome back, Admin!</h3>
+    <p>Here's a summary of your event management system.</p>
+</div>
+
+<div class="dashboard-cards">
+    <!-- Total Users -->
+    <div class="card">
+        <div class="card-icon">
+            <i class="fas fa-users"></i>
+        </div>
+        <div class="card-title">Total Users</div>
+        <div class="card-value">@Model.TotalUsers</div>
+    </div>
+
+    <!-- Total Events -->
+    <div class="card">
+        <div class="card-icon">
+            <i class="fas fa-calendar-alt"></i>
+        </div>
+        <div class="card-title">Total Events</div>
+        <div class="card-value">@Model.TotalEvents</div>
+    </div>
+
+    <!-- Total Bookings -->
+    <div class="card">
+        <div class="card-icon">
+            <i class="fas fa-ticket-alt"></i>
+        </div>
+        <div class="card-title">Total Bookings</div>
+        <div class="card-value">@Model.TotalBookings</div>
+    </div>
+
+    <!-- Total Revenue -->
+    <div class="card">
+        <div class="card-icon">
+            <i class="fas fa-rupee-sign"></i>
+        </div>
+        <div class="card-title">Total Revenue</div>
+        <div class="card-value">₹@Model.TotalRevenue</div>
+    </div>
+
+    <!-- Cancelled Bookings -->
+    <div class="card">
+        <div class="card-icon">
+            <i class="fas fa-times-circle"></i>
+        </div>
+        <div class="card-title">Cancelled Bookings</div>
+        <div class="card-value">@Model.CancelBookings</div>
+    </div>
+
+    <!-- Our Profit -->
+    <div class="card">
+        <div class="card-icon">
+            <i class="fas fa-coins"></i>
+        </div>
+        <div class="card-title">Our Revenue (15%)</div>
+        <div class="card-value">₹@Model.OurRevenue</div>
+    </div>
+
+    <!-- Users with Pass -->
+    <div class="card">
+        <div class="card-icon">
+            <i class="fas fa-id-card"></i>
+        </div>
+        <div class="card-title">Users with Pass</div>
+        <div class="card-value">@Model.PassCount</div>
+    </div>
+
+    <!-- Average Rating -->
+    <div class="card">
+        <div class="card-icon">
+            <i class="fas fa-star"></i>
+        </div>
+        <div class="card-title">Average Rating</div>
+        <div class="card-value">@Model.AvgRating.ToString("F1")</div>
+    </div>
+
+    <!-- Total Feedbacks -->
+    <div class="card">
+        <div class="card-icon">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="card-title">Total Feedbacks</div>
+        <div class="card-value">@Model.TotalFeedbacks</div>
+    </div>
+
+    
+
+</div>

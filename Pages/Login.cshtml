@@ -1,0 +1,53 @@
+﻿@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="min-h-screen flex flex-col items-center justify-center bg-black/50 p-4 bg-concert">
+
+    <div class="w-full max-w-md">
+        <a href="/" class="text-4xl font-bold tracking-wider text-white text-center block mb-8">ALPHA</a>
+
+        <div class="glass-card rounded-2xl p-8 shadow-2xl shadow-purple-500/10">
+            <h2 class="text-center text-3xl font-bold text-white mb-2">Welcome Back</h2>
+            <p class="text-center text-slate-400 mb-8">Sign in to continue</p>
+
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="bg-red-500 text-white p-2 rounded mb-4 text-center">
+                    @Model.ErrorMessage
+                </div>
+            }
+
+            <form method="post">
+                <div class="space-y-6">
+                    <div>
+                        <label class="text-sm font-medium text-slate-300">Username</label>
+                        <input asp-for="Username" placeholder="yourname"
+                               class="w-full bg-slate-800/50 border border-slate-700 rounded-lg py-3 px-4 text-white" />
+                    </div>
+
+                    <div>
+                        <label class="text-sm font-medium text-slate-300">Password</label>
+                        <input asp-for="Password" type="password" placeholder="••••••••"
+                               class="w-full bg-slate-800/50 border border-slate-700 rounded-lg py-3 px-4 text-white" />
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <button type="submit" class="w-full text-white font-semibold py-3 px-5 rounded-lg btn-gradient">
+                        Login
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-6 text-center">
+                <p class="text-sm text-slate-400">
+                    Don’t have an account?
+                    <a asp-page="/Register" class="font-semibold text-purple-400 hover:text-purple-300">Sign up now</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

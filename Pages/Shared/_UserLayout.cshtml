@@ -1,0 +1,130 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    var userId = HttpContextAccessor.HttpContext?.Session.GetInt32("UserId");
+    var userName = HttpContextAccessor.HttpContext?.Session.GetString("UserName");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-t" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Alpha Events</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="~/css/user.css" />
+</head>
+<body>
+    <!-- ======================
+         Navigation Bar
+    ======================= -->
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a class="nav-brand" asp-page="/Home">ALPHA</a>
+
+                <button class="nav-toggle" id="nav-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <ul class="nav-menu" id="nav-menu">
+                    <li class="nav-item"><a asp-page="/Home" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a asp-page="/Events" class="nav-link">Events</a></li>
+                    <li class="nav-item"><a asp-page="/About" class="nav-link">About</a></li>
+                    <li class="nav-item"><a asp-page="/Contact" class="nav-link">Contact</a></li>
+                    <!-- Nav actions for mobile view -->
+                    @if (userId != null)
+                    {
+                        <!-- Nav actions for mobile view -->
+                        <li class="nav-item mobile-nav-actions"> <a asp-page="/Profile" class="btn btn-secondary">Profile</a> </li>
+                        <li class="nav-item mobile-nav-actions"> <form class="logout-form" asp-page="/Logout" method="post"> <button type="submit" class="btn btn-primary">Logout</button> </form> </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item"><a asp-page="/Login" class="btn btn-primary">Login</a></li>
+                    }
+                </ul>
+
+                <div class="nav-actions">
+                    @if (userId != null)
+                    {
+                        <a asp-page="/Profile"  class="nav-link"><i class="fas fa-user"></i> @userName</a>
+                        <form class="logout-form" asp-page="/Logout" method="post">
+                            <button type="submit" title="Logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-page="/Login" class="btn btn-primary">Login</a>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ======================
+         Main Content
+    ======================= -->
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <!-- ======================
+         Footer
+    ======================= -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h4>Alpha<span>.</span></h4>
+                <p>Your premium partner for unforgettable events.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a asp-page="/Home">Home</a></li>
+                    <li><a asp-page="/Events">Events</a></li>
+                    <li><a asp-page="/About">About Us</a></li>
+                    <li><a asp-page="/Contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <!-- Add social media links here -->
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; @DateTime.Now.Year Alpha Events. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Simple script for mobile navigation toggle
+        const navToggle = document.getElementById('nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        if (navToggle) {
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+        }
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

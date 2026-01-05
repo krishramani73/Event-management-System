@@ -1,0 +1,72 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    // Get admin session values
+    var adminId = HttpContextAccessor.HttpContext.Session.GetInt32("AdminId");
+    var adminName = HttpContextAccessor.HttpContext.Session.GetString("AdminUsername");
+
+    // Redirect if session expired
+    if (adminId == null)
+    {
+        // Safe redirect in layout
+        HttpContextAccessor.HttpContext.Response.Redirect("/Login");
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin Panel</title>
+    <link rel="stylesheet" href="~/css/admin.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Alpha Admin</h2>
+                @if (!string.IsNullOrEmpty(adminName))
+                {
+                    <p>Welcome, @adminName</p>
+                }
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a asp-page="/AdminDashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a asp-page="/AdminUser"><i class="fas fa-users"></i> Users</a></li>
+                    <li><a asp-page="/AdminEvent"><i class="fas fa-calendar-alt"></i> Events</a></li>
+                    <li><a asp-page="/AdminEventBooking"><i class="fas fa-ticket-alt"></i> Bookings</a></li>
+                    <li><a asp-page="/AdminPass"><i class="fas fa-id-card"></i> Passes</a></li>
+                    <li><a asp-page="/AdminFeedback"><i class="fas fa-comment-dots"></i> Feedback</a></li>
+                    <li><a asp-page="/AdminContact"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1>@ViewData["Title"]</h1>
+                <div class="header-actions">
+                    <!-- Logout form -->
+                    <form method="post" asp-page="/AdminLogout">
+                        <button type="submit" class="logout-button">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </form>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

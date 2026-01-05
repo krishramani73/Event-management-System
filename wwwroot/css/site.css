@@ -1,0 +1,50 @@
+/* Global Body */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0c0a09;
+    color: #e2e8f0;
+}
+
+/* Sidebar transition */
+.sidebar {
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Active nav link */
+.nav-active {
+    background-color: #4f46e5;
+    color: white;
+}
+
+    .nav-active i {
+        color: white;
+    }
+
+
+/* Gradient Buttons */
+.btn-gradient {
+    background: linear-gradient(90deg, #8b5cf6, #6366f1);
+    transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+    background: linear-gradient(90deg, #a78bfa, #818cf8);
+    transform: scale(1.05);
+}
+
+/* Background for Register/Login Page */
+.bg-concert {
+    background-image: url('/images/wall.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Glassmorphism Card */
+.glass-card {
+    background-image: url('/images/wall.jpg');
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+

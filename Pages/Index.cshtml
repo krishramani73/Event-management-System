@@ -1,0 +1,98 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Clone";
+}
+<header class="w-full py-4 px-4 sm:px-6 lg:px-8 z-10">
+    <div class="container mx-auto max-w-7xl">
+        <nav class="flex items-center justify-between">
+            <a asp-page="/Index" class="text-2xl font-bold tracking-wider text-white">ALPHA</a>
+
+            <div class="hidden md:flex items-center space-x-8">
+                <!-- future nav links -->
+            </div>
+
+            <div class="hidden md:flex items-center space-x-4">
+                <a asp-page="/Login"
+                   class="text-white font-semibold py-2 px-5 rounded-lg transition-colors duration-300 hover:bg-slate-800">
+                    Login
+                </a>
+                <a asp-page="/Register"
+                   class="text-white font-semibold py-2 px-5 rounded-lg btn-gradient transition-all duration-300">
+                    Sign Up
+                </a>
+            </div>
+
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden mt-4">
+        <div class="mt-4 pt-4 border-t border-slate-700 flex flex-col space-y-2">
+            <a asp-page="/Login"
+               class="text-white font-semibold py-2 px-5 rounded-lg transition-colors duration-300 hover:bg-slate-800 w-full text-left">
+                Login
+            </a>
+            <a asp-page="/Register"
+               class="text-white font-semibold py-2 px-5 rounded-lg btn-gradient transition-all duration-300 w-full text-left">
+                Sign Up
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</header>
+
+<section class="hero-gradient py-20 md:py-32">
+    <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight">
+            EXPERIENCE THE<br>
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-indigo-400">
+                BIGGEST CONCERTS & SPEAKER EVENTS
+            </span> RIGHT IN YOUR CITY
+        </h1>
+
+        <p class="mt-6 max-w-2xl mx-auto text-lg text-slate-400">
+            Discover unforgettable concerts and inspiring speaker events.
+            Book your tickets quickly and easily, and be part of the excitement.
+        </p>
+
+        <div class="mt-12">
+            <img src="~/images/wall.jpg" alt="Concert" />
+        </div>
+    </div>
+</section>
+
+<section class="py-12">
+    <div class="container mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-center gap-8 md:gap-12 lg:gap-16 opacity-60">
+            <div class="flex items-center space-x-2 text-2xl font-semibold">
+                <i class="fa-solid fa-headphones-simple"></i>
+                <span>DOLBY</span>
+            </div>
+            <div class="text-3xl font-bold">SHAZAM</div>
+            <div class="flex items-center space-x-2 text-3xl font-semibold">
+                <i class="fab fa-spotify"></i>
+                <span>Spotify</span>
+            </div>
+            <div class="text-4xl font-extrabold tracking-wider">JBL</div>
+            <div class="flex items-center space-x-2 text-3xl font-semibold">
+                <i class="fab fa-apple"></i>
+                <span>Music</span>
+            </div>
+        </div>
+    </div>
+</section>

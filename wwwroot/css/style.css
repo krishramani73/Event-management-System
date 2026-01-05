@@ -1,0 +1,249 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Josefin Sans", sans-serif;
+}
+
+#preloder {
+    background: #fff url(./image/732.gif) no-repeat center center;
+    background-size: 15%;
+    height: 100vh;
+    width: 100%;
+    position: fixed;
+    z-index: 100;
+}
+
+#preloder {
+    background-size: 35%;
+}
+
+.form-sign {
+    padding: 0px;
+    margin: 0px;
+    height: 585px;
+    background-image: url(image/wal.png);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-login {
+    padding: 0px;
+    margin: 0px;
+    height: 585px;
+    background-image: url(image/wal.png);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-sign .signf {
+    padding: 10px;
+    margin: 0px;
+    height: 350px;
+    width: 300px;
+    background-color: #ffffff60;
+    border-radius: 10px;
+}
+
+.form-login .loginf {
+    padding: 10px;
+    margin: 0px;
+    height: 350px;
+    width: 300px;
+    background-color: #02072f70;
+    border-radius: 10px;
+}
+
+.form-sign h1 {
+    padding: 10px 0px 10px 0px;
+    margin: 0px;
+    width: 100%;
+    font-size: 36px;
+    color: #02072F;
+    text-align: center;
+    font-family: "Josefin Sans", sans-serif;
+}
+
+.form-login h1 {
+    padding: 10px 0px 10px 0px;
+    margin: 0px;
+    width: 100%;
+    font-size: 36px;
+    color: #fff;
+    text-align: center;
+    font-family: "Josefin Sans", sans-serif;
+}
+
+.form-sign .signf .field_input,
+.form-login .loginf .field_input {
+    padding: 5px 0px 5px 0px;
+    margin: 0px;
+    width: 100%;
+    display: flex;
+}
+
+    .form-sign .signf .field_input label {
+        width: 40%;
+        padding: 0px;
+        margin: 5px;
+        font-size: 17px;
+        color: #02072F;
+        font-weight: bolder;
+        display: flex;
+        align-items: center;
+    }
+
+    .form-login .loginf .field_input label {
+        width: 40%;
+        padding: 0px;
+        margin: 5px;
+        font-size: 17px;
+        color: #fff;
+        font-weight: bolder;
+        display: flex;
+        align-items: center;
+    }
+
+    .form-sign .signf .field_input input {
+        width: 60%;
+        padding: 5px;
+        margin: 5px;
+        font-size: 16px;
+        color: #02072F;
+        background-color: #ffffff60;
+        border: 0px;
+        font-family: "Josefin Sans", sans-serif;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+    }
+
+    .form-login .loginf .field_input input {
+        width: 60%;
+        padding: 5px;
+        margin: 5px;
+        font-size: 16px;
+        color: #fff;
+        background-color: #02072f70;
+        border: 0px;
+        font-family: "Josefin Sans", sans-serif;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+    }
+
+.form-sign .signf .field_button input {
+    width: 100%;
+    height: 45px;
+    padding: 5px;
+    margin: 5px;
+    border: 0px;
+    font-size: 20px;
+    color: #fff;
+    background-color: #02072F;
+    text-align: center;
+    border-radius: 5px;
+    font-family: "Josefin Sans", sans-serif;
+    cursor: pointer;
+}
+
+.form-login .loginf .field_button input {
+    width: 100%;
+    height: 45px;
+    padding: 5px;
+    margin: 5px;
+    border: 0px;
+    font-size: 20px;
+    color: #02072F;
+    background-color: #fff;
+    text-align: center;
+    border-radius: 5px;
+    font-family: "Josefin Sans", sans-serif;
+    cursor: pointer;
+}
+
+.form-sign .signf .field_button input:hover {
+    transform: 5s;
+    border: 3px solid #02072F;
+    color: #02072F;
+    background-color: #fff;
+}
+
+.form-login .loginf .field_button input:hover {
+    transform: 5s;
+    border: 3px solid #fff;
+    color: #fff;
+    background-color: #02072F;
+}
+
+.form-sign .signf .field_button,
+.form-login .loginf .field_button {
+    display: flex;
+    justify-content: center;
+}
+
+.form-sign .signf .link {
+    text-align: center;
+    color: #02072F;
+}
+
+.form-login .loginf .link {
+    text-align: center;
+    color: #fff;
+}
+
+.form-sign .signf .link a {
+    color: #02072F;
+    font-weight: bolder;
+    text-decoration: none;
+}
+
+.form-login .loginf .link a {
+    color: #fff;
+    font-weight: bolder;
+    text-decoration: none;
+}
+
+.form-login .loginf .imga {
+    width: 100%;
+    height: 100px;
+}
+
+    .form-login .loginf .imga img {
+        width: 100%;
+        height: 100%;
+    }
+
+@media (max-width: 768px) {
+    .form-login {
+        padding: 265px 0px;
+        margin: 0px;
+        height: 100%;
+        background-image: url(image/wal.png);
+        width: 100%;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .form-sign {
+        padding: 155px 0px;
+        margin: 0px;
+        height: 585px;
+        background-image: url(image/wal.png);
+        width: 100%;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}

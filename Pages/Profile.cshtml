@@ -1,0 +1,79 @@
+﻿@page
+@model EventManagement.Pages.ProfileModel
+@{
+    ViewData["Title"] = "My Profile";
+    Layout = "_UserLayout";
+}
+
+<div class="container section">
+    <h1 class="section-title">My Profile</h1>
+
+    <!-- User Details -->
+    <div class="profile-card">
+        <div class="profile-header">
+            <img src="https://placehold.co/100x100/f97316/0c0a09?text=@Model.CurrentUser.Username[0]"
+                 alt="User Avatar" class="profile-avatar">
+            <div class="profile-info">
+                <h3>@Model.CurrentUser.Username</h3>
+                <p class="text-secondary">@Model.CurrentUser.Email</p>
+            </div>
+        </div>
+        <hr />
+        <div class="profile-details">
+            <p><strong>Name:</strong> @Model.CurrentUser.Username</p>
+            <p><strong>Email:</strong> @Model.CurrentUser.Email</p>
+            <p><strong>Number:</strong> @Model.CurrentUser.MobileNumber</p>
+            <p><strong>Address:</strong> @Model.CurrentUser.Address</p>
+            <p><strong>City:</strong> @Model.CurrentUser.City</p>
+        </div>
+    </div>
+
+    <!-- Pass Section -->
+    <div class="offer-card">
+        @if (!Model.CurrentUser.HasPass)
+        {
+            <h3>Get Your Alpha Pass!</h3>
+            <p>Purchase the annual Alpha Pass and get <strong>20% OFF</strong> on all event tickets for a year!</p>
+            <form method="post" asp-page-handler="BuyPass">
+                <button type="submit" class="btn btn-primary">Buy Pass Now</button>
+            </form>
+        }
+        else
+        {
+            <h3>You already have an Alpha Pass ✅</h3>
+        }
+    </div>
+
+    <!-- My Bookings -->
+    <div style="margin-top: 4rem;">
+        <h2 class="section-title">My Event Bookings</h2>
+        @if (Model.MyBookings.Count == 0)
+        {
+            <p>You have no active bookings.</p>
+        }
+        else
+        {
+            <div class="event-grid">
+                @foreach (var booking in Model.MyBookings)
+                {
+                    <div class="event-card">
+                        <img src="/images/wall.jpg" alt="Event Image" class="event-card-img" />
+                        <div class="event-card-content">
+                            <h3 class="event-card-title">@booking.Event.EventName</h3>
+                            <div class="event-card-details">
+                                <span><i class="fas fa-calendar-alt"></i> Date: @booking.Event.EventDate.ToString("dd MMM, yyyy")</span>
+                                <span><i class="fas fa-clock"></i> Time: @booking.Event.EventTime</span>
+                                <span><i class="fas fa-ticket"></i> Tickets: @booking.Quantity</span>
+                                <span><i class="fas fa-dollar-sign"></i> Paid: @booking.Pay</span>
+                            </div>
+                            <form method="post" asp-page-handler="CancelBooking">
+                                <input type="hidden" name="bookingId" value="@booking.BookId" />
+                                <button type="submit" class="btn btn-danger">Cancel Booking</button>
+                            </form>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

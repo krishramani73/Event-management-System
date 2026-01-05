@@ -1,0 +1,118 @@
+﻿@page "{id:int}"
+@model EventManagement.Pages.EventPageModel
+@{
+    ViewData["Title"] = "Event Details";
+    Layout = "_UserLayout";
+}
+
+<div class="container section">
+    <div class="event-page-layout">
+        <!-- Event Details -->
+        <div class="event-details">
+            <img src="/images/wall.jpg" alt="Event Main Image" class="event-details-img">
+            <div class="event-details-content">
+                <h1>@Model.Event.EventName</h1>
+                <p class="event-host">Hosted by <strong>@Model.Event.EventMainHost</strong></p>
+                <div class="event-datetime">
+                    <span>
+                        <i class="fas fa-calendar-alt text-accent"></i>
+                        <strong>@Model.Event.EventDate.ToString("dd MMM yyyy")</strong>
+                    </span>
+                    <span>
+                        <i class="fas fa-clock text-accent"></i>
+                        <strong>@Model.Event.EventTime.ToString(@"hh\:mm")</strong>
+                    </span>
+                </div>
+                <p>Type: @Model.Event.EventType | Place: @Model.Event.EventPlace</p>
+            </div>
+        </div>
+
+        <!-- Ticketing -->
+        <div class="event-ticketing">
+            <div class="event-ticketing-card">
+                <h3>Buy Tickets</h3>
+                <hr style="border-color: var(--border-color); margin: 1rem 0;">
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success">@TempData["Success"]</div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger">@TempData["Error"]</div>
+                }
+
+                @if (Model.UserHasPass)
+                {
+                    <div class="alert alert-info">
+                        🎉 You have an Alpha Pass! You’ll get <strong>20% OFF</strong> on tickets.
+                    </div>
+                }
+
+                <form method="post">
+                    <input type="hidden" asp-for="Event.EId" />
+
+                    <div class="form-group">
+                        <label for="tier" class="form-label">Select Tier</label>
+                        <select asp-for="Tier" class="form-control" id="tier">
+                            <option value="1">Tier 1 (₹@Model.Event.Tier1Price)</option>
+                            <option value="2">Tier 2 (₹@Model.Event.Tier2Price)</option>
+                            <option value="3">Tier 3 (₹@Model.Event.Tier3Price)</option>
+                            <option value="4">Tier 4 (₹@Model.Event.Tier4Price)</option>
+                            <option value="5">Tier 5 (₹@Model.Event.Tier5Price)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity" class="form-label">Quantity</label>
+                        <input asp-for="Quantity" type="number" class="form-control" id="quantity" value="1" min="1" max="10" />
+                    </div>
+
+                    <div id="ticket-price" class="ticket-price">
+                        ₹@Model.Event.Tier1Price
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Book Now</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const tierSelect = document.getElementById('tier');
+            const qtyInput = document.getElementById('quantity');
+            const priceDisplay = document.getElementById('ticket-price');
+
+            const hasPass = @Model.UserHasPass.ToString().ToLower(); // true/false from backend
+
+            const prices = {
+                '1': @Model.Event.Tier1Price,
+                '2': @Model.Event.Tier2Price,
+                '3': @Model.Event.Tier3Price,
+                '4': @Model.Event.Tier4Price,
+                '5': @Model.Event.Tier5Price
+            };
+
+            function updatePrice() {
+                const tier = tierSelect.value;
+                const qty = parseInt(qtyInput.value) || 1;
+                let total = prices[tier] * qty;
+                if (hasPass) {
+                    total *= 0.8; // Apply 20% discount
+                    priceDisplay.textContent = '₹' + total.toFixed(2) + " (20% OFF)";
+                } else {
+                    priceDisplay.textContent = '₹' + total.toFixed(2);
+                }
+            }
+
+            tierSelect.addEventListener('change', updatePrice);
+            qtyInput.addEventListener('input', updatePrice);
+            updatePrice();
+        });
+    </script>
+}
+

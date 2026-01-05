@@ -1,0 +1,93 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+    Layout = "_Layout";
+}
+
+<div class="min-h-screen flex flex-col items-center justify-center bg-black/50 p-4 bg-concert">
+
+    <div class="w-full max-w-2xl">
+        <!-- Logo -->
+        <a asp-page="/Index" class="text-4xl font-bold tracking-wider text-white text-center block mb-8">ALPHA</a>
+
+        <div class="glass-card rounded-2xl p-8 shadow-2xl shadow-purple-500/10">
+            <h2 class="text-center text-3xl font-bold text-white mb-2">Create Account</h2>
+            <p class="text-center text-slate-400 mb-8">Join the community</p>
+
+            <form method="post">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="text-sm font-medium text-slate-300">Username</label>
+                        <input asp-for="Input.Username" placeholder="yourname"
+                               class="w-full bg-slate-800/50 border border-slate-700 rounded-lg py-3 px-4 text-white" />
+                        <span asp-validation-for="Input.Username" class="text-red-400 text-sm"></span>
+                    </div>
+
+                    <div>
+                        <label class="text-sm font-medium text-slate-300">Email</label>
+                        <input asp-for="Input.Email" placeholder="you@example.com"
+                               class="w-full bg-slate-800/50 border border-slate-700 rounded-lg py-3 px-4 text-white" />
+                        <span asp-validation-for="Input.Email" class="text-red-400 text-sm"></span>
+                    </div>
+
+                    <div>
+                        <label class="text-sm font-medium text-slate-300">Password</label>
+                        <input asp-for="Input.Password" type="password" placeholder="••••••••"
+                               class="w-full bg-slate-800/50 border border-slate-700 rounded-lg py-3 px-4 text-white" />
+                        <span asp-validation-for="Input.Password" class="text-red-400 text-sm"></span>
+                    </div>
+
+                    <div>
+                        <label class="text-sm font-medium text-slate-300">Mobile Number</label>
+                        <input asp-for="Input.MobileNumber" placeholder="+1 (555) 123-4567"
+                               class="w-full bg-slate-800/50 border border-slate-700 rounded-lg py-3 px-4 text-white" />
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="text-sm font-medium text-slate-300">Address</label>
+                        <input asp-for="Input.Address" placeholder="123 Main St"
+                               class="w-full bg-slate-800/50 border border-slate-700 rounded-lg py-3 px-4 text-white" />
+                    </div>
+
+                    <div>
+                        <label class="text-sm font-medium text-slate-300">City</label>
+                        <input asp-for="Input.City" placeholder="New York"
+                               class="w-full bg-slate-800/50 border border-slate-700 rounded-lg py-3 px-4 text-white" />
+                    </div>
+
+                    <div>
+                        <label class="text-sm font-medium text-slate-300">State</label>
+                        <input asp-for="Input.State" placeholder="NY"
+                               class="w-full bg-slate-800/50 border border-slate-700 rounded-lg py-3 px-4 text-white" />
+                    </div>
+
+                    <div>
+                        <label class="text-sm font-medium text-slate-300">Zip Code</label>
+                        <input asp-for="Input.ZipNumber" placeholder="10001"
+                               class="w-full bg-slate-800/50 border border-slate-700 rounded-lg py-3 px-4 text-white" />
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <button type="submit"
+                            class="w-full text-white font-semibold py-3 px-5 rounded-lg btn-gradient transition-all duration-300 transform hover:scale-105">
+                        Sign Up
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-6 text-center">
+                <p class="text-sm text-slate-400">
+                    Already have an account?
+                    <a asp-page="/Login" class="font-semibold text-purple-400 hover:text-purple-300 transition-colors duration-300">Login now</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+`
